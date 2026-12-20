@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBERQUEST - Cyber Adventure</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+<header class="app-header">
+
+    <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <h1>CYBERQUEST</h1>
+    </div>
+
+    <nav class="navbar">
+        <a href="#home">Home</a>
+        <a href="#missions">Worlds</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <div class="header-profile">
+        <span>⭐ <span id="xp">0</span> XP</span>
+        <span>🪙 <span id="coins">0</span></span>
+        <span class="profile-icon">👤</span>
+    </div>
+
+</header>
+
+
+<section class="app-hero" id="home">
+
+    <div class="hero-background"></div>
+
+    <div class="hero-text">
+
+        <span class="hero-tag">🚀 YOUR CYBER ADVENTURE STARTS HERE</span>
+
+        <h2>
+            Become a <span>Cyber Hero.</span><br>
+            Save the Digital World.
+        </h2>
+
+        <p>
+            Explore exciting missions, solve digital mysteries
+            and learn how to stay safe in the online world.
+        </p>
+
+        <div class="hero-buttons">
+            <button class="primary-btn" onclick="goToMissions()">
+                Explore Worlds →
+            </button>
+
+            <a href="#about" class="secondary-btn">
+                Discover More
+            </a>
+        </div>
+
+        <div class="hero-trust">
+            <span>🛡️ Learn Cyber Safety</span>
+            <span>🎮 Play & Explore</span>
+            <span>🏆 Earn Rewards</span>
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="glow-circle"></div>
+
+        <div class="hero-robot">🤖</div>
+
+        <div class="floating-card card-one">
+            🔐 Stay Protected
+        </div>
+
+        <div class="floating-card card-two">
+            ⭐ Earn XP
+        </div>
+
+        <div class="floating-card card-three">
+            🏆 Become a Hero
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="dashboard-stats">
+
+    <div class="stat-card">
+        <span>⭐</span>
+        <div>
+            <h3 id="total-xp">0</h3>
+            <p>Total XP</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <span>🪙</span>
+        <div>
+            <h3 id="coins">0</h3>
+            <p>Total Coins</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <span>🏆</span>
+        <div>
+            <h3 id="player-level">1</h3>
+            <p>Player Level</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <span>🌍</span>
+        <div>
+            <h3 id="worlds-completed">0/4</h3>
+            <p>Worlds Completed</p>
+        </div>
+    </div>
+
+</section>
+
+
+<section class="hero">
+    <div class="hero-content">
+        <h2>Welcome, Cyber Detective!</h2>
+        <p>Explore four magical cyber worlds and become a Cyber Hero!</p>
+        <button onclick="goToMissions()">START ADVENTURE 🚀</button>
+    </div>
+
+    <div class="hero-character">🤖</div>
+</section>
+
+<section id="missions">
+    <h2>🌍 CHOOSE YOUR WORLD</h2>
+
+    <div class="world-container">
+
+        <div class="world-card unlocked" id="world-1">
+            <div class="cartoon">🕵️</div>
+            <h3>Email Mystery</h3>
+            <p>Investigate suspicious emails!</p>
+            <button onclick="startMission(1)">PLAY GAME</button>
+        </div>
+
+        <div class="world-card locked" id="world-2">
+            <div class="cartoon">🏙️</div>
+            <h3>Scam Street</h3>
+            <p>Protect the city from online scams!</p>
+            <button onclick="startMission(2)" disabled>🔒 LOCKED</button>
+        </div>
+
+        <div class="world-card locked" id="world-3">
+            <div class="cartoon">🏰</div>
+            <h3>Password Kingdom</h3>
+            <p>Complete password challenges!</p>
+            <button onclick="startMission(3)" disabled>🔒 LOCKED</button>
+        </div>
+
+        <div class="world-card locked" id="world-4">
+            <div class="cartoon">📱</div>
+            <h3>Social Media City</h3>
+            <p>Help friends stay safe online!</p>
+            <button onclick="startMission(4)" disabled>🔒 LOCKED</button>
+        </div>
+
+    </div>
+</section>
+
+<section id="game-area" class="game-area" style="display:none;">
+
+    <h2 id="game-title"></h2>
+
+    <div class="story-box">
+        <div id="game-character">🤖</div>
+        <p id="story-text"></p>
+    </div>
+
+    <div class="game-info">
+        ⏱️ Time: <span id="timer">120</span>
+        &nbsp; | &nbsp;
+        🔍 Clues: <span id="clue-count">0</span>/3
+    </div>
+
+    <h3 id="mission-title">Complete your mission!</h3>
+
+    <div id="challenge-area"></div>
+
+    <p id="game-feedback"></p>
+
+    <div id="quiz-area" style="display:none;">
+        <h2 id="question-text"></h2>
+        <div id="answer-options"></div>
+        <p id="answer-feedback"></p>
+        <button id="next-question" onclick="nextQuestion()" style="display:none;">
+            NEXT ➡️
+        </button>
+    </div>
+
+</section>
+
+<div id="result-modal" class="result-modal">
+    <div class="result-box">
+        <div id="result-character">🏆</div>
+        <h2 id="result-title"></h2>
+        <p id="result-message"></p>
+        <button onclick="closeResult()">CONTINUE 🚀</button>
+    </div>
+</div>
+
+<!-- ACHIEVEMENT SECTION -->
+<section class="achievements" id="achievements">
+    <h2>🏆 Your Achievements</h2>
+    <p>Complete missions and collect badges!</p>
+
+    <div class="badge-container">
+        <div class="badge-card locked" id="badge-1">
+            <span>🕵️</span>
+            <h3>Email Detective</h3>
+            <p>Complete Email Mystery</p>
+        </div>
+
+        <div class="badge-card locked" id="badge-2">
+            <span>🦸</span>
+            <h3>Scam Fighter</h3>
+            <p>Complete Scam Street</p>
+        </div>
+
+        <div class="badge-card locked" id="badge-3">
+            <span>🧙</span>
+            <h3>Password Master</h3>
+            <p>Complete Password Kingdom</p>
+        </div>
+
+        <div class="badge-card locked" id="badge-4">
+            <span>🛡️</span>
+            <h3>Cyber Guardian</h3>
+            <p>Complete Social Media City</p>
+        </div>
+
+        <div class="badge-card locked" id="badge-5">
+            <span>👑</span>
+            <h3>Cyber Legend</h3>
+            <p>Complete all 4 worlds</p>
+        </div>
+    </div>
+</section>
+
+<!-- REWARD SHOP -->
+<section class="reward-shop" id="shop">
+
+    <h2>🛒 Cyber Shop</h2>
+    <p>Spend your coins and unlock cool rewards!</p>
+
+    <div class="shop-coins">
+        🪙 Your Coins: <span id="shop-coins">0</span>
+    </div>
+
+    <div class="shop-container">
+
+        <div class="shop-card">
+            <div class="shop-icon">🤖</div>
+            <h3>Golden Byte</h3>
+            <p>Unlock a golden robot skin!</p>
+            <h4>🪙 100 Coins</h4>
+            <button onclick="buyReward('golden', 100)">
+                BUY NOW
+            </button>
+            <span id="golden-status">🔒 Locked</span>
+        </div>
+
+        <div class="shop-card">
+            <div class="shop-icon">👾</div>
+            <h3>Cyber Byte</h3>
+            <p>Unlock a futuristic robot skin!</p>
+            <h4>🪙 150 Coins</h4>
+            <button onclick="buyReward('cyber', 150)">
+                BUY NOW
+            </button>
+            <span id="cyber-status">🔒 Locked</span>
+        </div>
+
+        <div class="shop-card">
+            <div class="shop-icon">👑</div>
+            <h3>Cyber King</h3>
+            <p>Unlock your special player title!</p>
+            <h4>🪙 200 Coins</h4>
+            <button onclick="buyReward('king', 200)">
+                BUY NOW
+            </button>
+            <span id="king-status">🔒 Locked</span>
+        </div>
+
+    </div>
+
+</section>
+<!-- INTERACTIVE WORLD MAP -->
+<section class="world-map-section" id="world-map">
+    <h2>🗺️ CYBERQUEST WORLD MAP</h2>
+    <p>Explore all four cybersecurity worlds!</p>
+
+    <div class="world-map">
+
+        <div class="map-world" id="map-world-1">
+            <span>📧</span>
+            <h3>Email Mystery</h3>
+            <p>World 1</p>
+            <button onclick="openMapWorld(1)">EXPLORE</button>
+        </div>
+
+        <div class="map-world" id="map-world-2">
+            <span>🏙️</span>
+            <h3>Scam Street</h3>
+            <p>World 2</p>
+            <button onclick="openMapWorld(2)">🔒 LOCKED</button>
+        </div>
+
+        <div class="map-world" id="map-world-3">
+            <span>🏰</span>
+            <h3>Password Kingdom</h3>
+            <p>World 3</p>
+            <button onclick="openMapWorld(3)">🔒 LOCKED</button>
+        </div>
+
+        <div class="map-world" id="map-world-4">
+            <span>📱</span>
+            <h3>Social Media City</h3>
+            <p>World 4</p>
+            <button onclick="openMapWorld(4)">🔒 LOCKED</button>
+        </div>
+
+    </div>
+
+    <p id="map-message">Complete missions to unlock new worlds!</p>
+</section>
+
+<!-- BOSS BATTLE -->
+<section class="boss-section" id="boss-battle">
+
+    <h2>⚔️ FINAL BOSS BATTLE</h2>
+    <p>Defeat the Dark Hacker and save Cyber City!</p>
+
+    <div class="boss-character">👾</div>
+
+    <h3>THE DARK HACKER</h3>
+
+    <div class="boss-health">
+        <div id="boss-health-bar"></div>
+    </div>
+
+    <p id="boss-health-text">Boss Health: 100%</p>
+
+    <div id="boss-question-area">
+        <p>Complete all 4 worlds to unlock the Boss Battle!</p>
+    </div>
+
+    <button id="boss-start-btn" onclick="startBossBattle()">
+        ⚔️ START BOSS BATTLE
+    </button>
+
+    <p id="boss-feedback"></p>
+
+</section>
+
+<!-- CERTIFICATE SYSTEM -->
+
+<section class="certificate-section" id="certificate">
+
+    <h2>🏆 CYBERQUEST CERTIFICATE</h2>
+
+    <p>Complete all worlds and defeat the Dark Hacker to earn your certificate!</p>
+
+    <input
+        type="text"
+        id="player-name"
+        placeholder="Enter your name"
+    >
+
+    <div id="certificate-status">
+        🔒 Certificate Locked
+    </div>
+
+    <div id="certificate-card">
+
+        <h1>🏆 CERTIFICATE OF ACHIEVEMENT</h1>
+
+        <h2>CYBERQUEST</h2>
+
+        <p>This certificate is proudly presented to</p>
+
+        <h2 id="certificate-name">Cyber Hero</h2>
+
+        <p>
+            For successfully completing all four cybersecurity worlds
+            and defeating the Dark Hacker!
+        </p>
+
+        <h3>🌟 CYBER SECURITY CHAMPION 🌟</h3>
+
+        <p id="certificate-date"></p>
+
+    </div>
+
+    <button id="certificate-button" onclick="generateCertificate()">
+        🎓 GET CERTIFICATE
+    </button>
+
+</section>
+
+<!-- DAILY REWARDS -->
+
+<section class="daily-rewards" id="daily-rewards">
+
+    <h2>🎁 DAILY LOGIN REWARDS</h2>
+    <p>Come back every day and collect your rewards!</p>
+
+    <div class="daily-reward-grid">
+
+        <div class="daily-card"> 
+            <h3>DAY 1</h3>
+            <span>🪙</span>
+            <p>10 Coins</p>
+        </div>
+
+        <div class="daily-card">
+            <h3>DAY 2</h3>
+            <span>🪙</span>
+            <p>20 Coins</p>
+        </div>
+
+        <div class="daily-card">
+            <h3>DAY 3</h3>
+            <span>🪙</span>
+            <p>30 Coins</p>
+        </div>
+
+        <div class="daily-card">
+            <h3>DAY 4</h3>
+            <span>🪙</span>
+            <p>40 Coins</p>
+        </div>
+
+        <div class="daily-card">
+            <h3>DAY 5</h3>
+            <span>🪙</span>
+            <p>50 Coins</p>
+        </div>
+
+        <div class="daily-card">
+            <h3>DAY 6</h3>
+            <span>🪙</span>
+            <p>60 Coins</p>
+        </div>
+
+        <div class="daily-card special-reward">
+            <h3>DAY 7</h3>
+            <span>🏆</span>
+            <p>100 Coins</p>
+        </div>
+
+    </div>
+
+    <h3 id="daily-streak">🔥 Current Streak: 0 Days</h3>
+
+    <button id="claim-reward-btn" onclick="claimDailyReward()">
+        🎁 CLAIM REWARD
+    </button>
+
+    <p id="daily-message">Your daily reward is waiting!</p>
+
+</section>
+
+<!-- BYTE CUSTOMIZATION -->
+<section class="byte-customization" id="customize">
+
+    <h2>🎨 Customize Your Byte</h2>
+    <p>Choose your favourite robot skin!</p>
+
+    <div class="byte-preview" id="bytePreview">
+        🤖
+    </div>
+
+    <div class="skin-options">
+
+        <div class="skin-card">
+            <span>🤖</span>
+            <h3>Default Byte</h3>
+            <button onclick="selectSkin('default')">SELECT</button>
+        </div>
+
+        <div class="skin-card">
+            <span>🥇</span>
+            <h3>Golden Byte</h3>
+            <button onclick="selectSkin('golden')">SELECT</button>
+        </div>
+
+        <div class="skin-card">
+            <span>👾</span>
+            <h3>Cyber Byte</h3>
+            <button onclick="selectSkin('cyber')">SELECT</button>
+        </div>
+
+    </div>
+
+    <p id="skinMessage">Choose your robot skin!</p>
+
+</section>
+
+<footer class="app-footer" id="about">
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+
+            <h2>⚡ CYBERQUEST</h2>
+
+            <p>
+                An exciting cyber adventure where learning
+                digital safety becomes a fun experience.
+            </p>
+
+            <div class="footer-character">
+                🤖
+                <span>Byte says: Stay Smart, Stay Safe!</span>
+            </div>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h3>Quick Links</h3>
+
+            <a href="#home">Home</a>
+            <a href="#missions">Explore Worlds</a>
+            <a href="#about">About Us</a>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h3>Explore Games</h3>
+
+            <a href="#missions">📧 Email Mystery</a>
+            <a href="#missions">🏙️ Scam Street</a>
+            <a href="#missions">🏰 Password Kingdom</a>
+            <a href="#missions">📱 Social Media City</a>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h3>Our Mission</h3>
+
+            <p>Learn</p>
+            <p>Explore</p>
+            <p>Discover</p>
+            <p>Stay Safe Online</p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <p>© 2026 CYBERQUEST. All Rights Reserved.</p>
+
+        <p>Made with ⚡ for Future Cyber Heroes</p>
+
+    </div>
+
+</footer>
+
+<!-- Talking Byte Robot -->
+<div class="byte-assistant" id="byteAssistant">
+    <div class="byte-character">🤖</div>
+
+    <div class="byte-message">
+        <h3>Byte Assistant ⚡</h3>
+        <p id="byteText">
+            Hey Cyber Hero! Welcome to CYBERQUEST!
+        </p>
+        <button onclick="byteSpeak()">🔊 Listen</button>
+        <button onclick="closeByte()">✖</button>
+    </div>
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
